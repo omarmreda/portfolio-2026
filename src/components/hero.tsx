@@ -8,7 +8,7 @@ function Line({
 }: {
   n: string;
   indent?: boolean;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
     <div className="grid grid-cols-[1.2rem_1fr] gap-2.5">
