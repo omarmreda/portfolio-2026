@@ -44,8 +44,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${bebas.variable} ${bricolage.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full bg-desk font-sans text-ink">{children}</body>
+      <body className="min-h-full bg-desk font-sans text-ink" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

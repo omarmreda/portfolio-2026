@@ -94,40 +94,8 @@ body {
   }
 }
 
-@keyframes plate-clay {
-  0%, 100% { transform: translate(12px, 8px); }
-  50% { transform: translate(22px, 16px); }
-}
-
-@keyframes plate-lime {
-  0%, 100% { transform: translate(-14px, 3px); }
-  50% { transform: translate(-22px, -6px); }
-}
-
 .portrait-stage {
   transform-origin: bottom center;
-}
-
-.portrait-plate {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--clay);
-  -webkit-mask-image: url("/omar-reda.png");
-  mask-image: url("/omar-reda.png");
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: bottom center;
-}
-
-.portrait-plate-clay {
-  background: var(--clay);
-  animation: plate-clay 5.6s ease-in-out infinite;
-}
-
-.portrait-plate-lime {
-  background: var(--lime);
-  animation: plate-lime 6.4s ease-in-out infinite;
 }
 
 .portrait-photo {
@@ -141,6 +109,4 @@ body {
   .rise { animation: none; }
   .caret { animation: none; }
   .portrait-photo { animation: none; }
-  .portrait-plate-clay { animation: none; transform: translate(14px, 10px); }
-  .portrait-plate-lime { animation: none; transform: translate(-16px, 2px); }
 }

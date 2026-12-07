@@ -66,7 +66,7 @@ function Sketch() {
 }
 
 const display =
-  "font-mark text-[clamp(1.85rem,3.3vw,3rem)] leading-none font-extrabold tracking-[-0.045em] whitespace-nowrap";
+  "max-w-full font-mark text-[clamp(1.2rem,6.1vw,1.75rem)] leading-none font-extrabold tracking-[-0.045em] whitespace-nowrap md:text-[clamp(1.85rem,3.3vw,3rem)]";
 
 export function Hero() {
   return (
@@ -81,13 +81,13 @@ export function Hero() {
           React · Node.js · TypeScript
         </p>
 
-        <div className="relative z-20 mx-auto mt-6 grid w-full max-w-5xl grid-cols-[minmax(0,1fr)_minmax(6.5rem,14rem)_minmax(0,1fr)] items-end gap-x-3">
-          <h1 id="hero-title" className={`${display} justify-self-end text-right`}>
+        <div className="relative z-20 mx-auto mt-6 flex w-full max-w-5xl flex-col items-center gap-1 text-center md:grid md:grid-cols-[minmax(0,1fr)_minmax(6.5rem,14rem)_minmax(0,1fr)] md:items-end md:gap-x-3 md:text-left">
+          <h1 id="hero-title" className={`${display} md:justify-self-end md:text-right`}>
             Full-Stack Thinking,
             <span className="sr-only"> Pixel Perfect</span>
           </h1>
-          <div />
-          <p aria-hidden className={`${display} justify-self-start text-clay`}>
+          <div className="hidden md:block" />
+          <p aria-hidden className={`${display} text-clay md:justify-self-start`}>
             Pixel Perfect
           </p>
         </div>
@@ -95,8 +95,6 @@ export function Hero() {
         <div className="relative z-0 mt-3">
           <Sketch />
           <div className="portrait-stage absolute bottom-0 left-1/2 z-10 aspect-square w-[min(74vw,30rem)] -translate-x-1/2">
-            <span aria-hidden className="portrait-plate portrait-plate-lime" />
-            <span aria-hidden className="portrait-plate portrait-plate-clay" />
             <Image
               src="/omar-reda.png"
               alt="Portrait of Omar Reda"
