@@ -36,7 +36,7 @@ export const jobs: Job[] = [
     place: "Remote, United States",
     accent: "#1D7AFC",
     points: [
-      "Own features end to end, frontend and backend, on Smart Issue Templates for Jira, a Forge-based Atlassian Marketplace app with Cloud Fortified status, rated 4.9/5 by 56 reviewers.",
+      "Own features end to end, frontend and backend, on Epic & Issue Templates, Recurring Tasks for Jira, a Forge-based Atlassian Marketplace app with Cloud Fortified status, rated 4.9/5 by 56 reviewers.",
       "Delivered 20+ full stack features with React and Node.js, each with 100% unit test coverage, and redesigned key screens to make the app easier to use.",
       "Refactored the legacy codebase, improving SonarQube maintainability by 40%.",
       "Diagnosed and fixed customer-reported bugs directly with support, keeping the app stable for paying customers.",
@@ -60,10 +60,10 @@ export const jobs: Job[] = [
     place: "Cairo, Egypt",
     accent: "#8270DB",
     points: [
-      "Shipped UI for two Saudi Arabian client websites, including parts of 5d-agency.com.",
-      "Translated Figma designs into responsive, pixel-accurate React components and prototyped new web projects.",
+      "Built the company website for 5D Agency, 5d-agency.com, in Angular.",
+      "Translated Figma designs into a responsive site and prototyped new web projects.",
     ],
-    tech: ["React", "Next.js", "Tailwind CSS", "Bootstrap", "Umbraco", "Figma"],
+    tech: ["Angular", "Tailwind CSS", "Bootstrap", "Umbraco", "Figma"],
   },
   {
     role: "Frontend Developer",
@@ -144,40 +144,42 @@ export const nav = [
 
 export const proofs = [
   {
-    value: "4.9/5",
-    label: "App rating",
-    note: "56 marketplace reviews",
+    value: "3+",
+    label: "Years in software",
+    note: "React, Node.js, TypeScript since 2023",
   },
   {
-    value: "20+",
-    label: "Features shipped",
-    note: "Each one unit-tested",
+    value: "2",
+    label: "Markets",
+    note: "United States and the Middle East",
   },
   {
-    value: "+40%",
-    label: "Maintainability",
-    note: "SonarQube, after the refactor",
+    value: "3",
+    label: "Product teams",
+    note: "Marketplace, agency, and client sites",
   },
 ] as const;
 
 export const work = [
   {
     index: "01",
-    title: "Smart Issue Templates",
+    title: "Epic & Issue Templates, Recurring Tasks for Jira",
     meta: "AppsDelivered · Remote, United States · Apr 2024 — Present",
     role: "Senior Full Stack Developer",
     summary:
       "A Cloud Fortified Atlassian Marketplace app for Jira. I own the feature from the React screen to the Node API, redesign the flows people use, and fix what paying customers report.",
     stack: ["React", "Node.js", "TypeScript", "Forge", "Atlaskit", "Zustand", "Jest"],
+    href: "https://marketplace.atlassian.com/apps/1220662/epic-issue-templates-recurring-tasks-for-jira",
+    hrefLabel: "Marketplace",
   },
   {
     index: "02",
-    title: "Saudi client websites",
+    title: "5D Agency",
     meta: "Fifth Dimensions · Cairo · Dec 2023 — Apr 2024",
     role: "Frontend Developer",
     summary:
-      "Shipped interface work for two Saudi sites, including parts of 5d-agency.com. Figma in, responsive React out, plus prototypes for new web projects.",
-    stack: ["React", "Next.js", "Tailwind", "Figma"],
+      "Company website for 5D Agency. Built in Angular from the Figma designs, as a responsive marketing site.",
+    stack: ["Angular", "Tailwind", "Figma"],
     href: "https://5d-agency.com",
     hrefLabel: "5d-agency.com",
   },
@@ -192,6 +194,17 @@ export const work = [
     href: "https://ivas.com.eg",
     hrefLabel: "ivas.com.eg",
   },
+  {
+    index: "04",
+    title: "Skydive Pharaohs",
+    meta: "Proposal · initial website",
+    role: "Frontend Developer",
+    summary:
+      "A proposal and initial website for a Cairo skydiving company. It introduces skydiving, paramotors, paragliding, and microlight, plus events, a gallery, and a booking contact.",
+    stack: ["Angular", "Tailwind"],
+    href: "https://skydivepharaohs2.vercel.app/",
+    hrefLabel: "View proposal",
+  },
 ] as const;
 
 export const practice = [
@@ -203,7 +216,7 @@ export const practice = [
   {
     index: "02",
     title: "Tests before the handoff",
-    body: "The features on Smart Issue Templates ship with 100% unit coverage. Jest is part of the work, not a pass that happens later.",
+    body: "The features on Epic & Issue Templates, Recurring Tasks for Jira ship with 100% unit coverage. Jest is part of the work, not a pass that happens later.",
   },
   {
     index: "03",

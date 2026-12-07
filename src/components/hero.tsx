@@ -114,12 +114,14 @@ export function Hero() {
                 aria-hidden
                 className="font-display text-[clamp(1.8rem,2.6vw,2.5rem)] leading-none font-medium tracking-[-0.04em] text-clay italic"
               >
-                Then the fix.
+                Shipped. Tested. Owned.
               </p>
-              <p className="mt-3 max-w-md text-pretty text-sm leading-relaxed text-ink/80 sm:text-[15px]">
-                I&apos;m Omar, a senior full stack developer in Cairo. I take a feature from the
-                interface to the API, ship it tested, and stay for the bug a customer writes
-                in about.
+              <p className="mt-3 max-w-lg text-pretty text-sm leading-relaxed text-ink/80 sm:text-[15px]">
+                I&apos;m Omar Reda, a senior full stack developer in Cairo. I own the interface and
+                the API on a live, Cloud Fortified Atlassian Marketplace app, and I&apos;ve shipped
+                product sites across the US and the Middle East. The work leaves with full unit
+                coverage and clean architecture, and I stay for the bug a customer writes in
+                about.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
@@ -141,7 +143,7 @@ export function Hero() {
 
         <div className="mt-8 border-t border-ink/15 pt-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-            Smart Issue Templates for Jira · Cloud Fortified
+            Experience · senior full stack, Cairo
           </p>
           <dl className="mt-3 grid gap-5 sm:grid-cols-3 sm:gap-0">
             {proofs.map((item, index) => (
