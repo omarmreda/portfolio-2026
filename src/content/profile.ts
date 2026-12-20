@@ -4,12 +4,11 @@ export const profile = {
   role: "Senior Full Stack Developer",
   stack: "React · Node.js · TypeScript",
   location: "Cairo, Egypt",
-  phoneDisplay: "+20 109 440 7154",
-  phoneHref: "tel:+201094407154",
   email: "omarmreda95@gmail.com",
-  phone: "+201094407154",
-  phoneLabel: "+20 109 440 7154",
   timezone: "Africa/Cairo",
+  site: "https://omarreda.dev",
+  siteLabel: "omarreda.dev",
+  relocation: "Open to relocating to Germany, the Netherlands or Portugal",
   linkedin: "https://www.linkedin.com/in/omarmreda",
   linkedinLabel: "linkedin.com/in/omarmreda",
   github: "https://github.com/omarmreda",
@@ -133,13 +132,14 @@ export const education = [
 ] as const;
 
 export const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(
-  "Project inquiry — Omar Reda",
+  "Hello from omarreda.dev",
 )}`;
 
 export const nav = [
-  { href: "#work", label: "Work" },
-  { href: "#practice", label: "Practice" },
-  { href: "#about", label: "About" },
+  { href: "/#work", label: "Work" },
+  { href: "/work/jira-templates", label: "Case study" },
+  { href: "/#about", label: "About" },
+  { href: "/cv", label: "CV" },
 ] as const;
 
 export const proofs = [
@@ -162,18 +162,18 @@ export const proofs = [
 
 export const work = [
   {
-    index: "01",
+    index: "A-101",
     title: "Epic & Issue Templates, Recurring Tasks for Jira",
     meta: "AppsDelivered · Remote, United States · Apr 2024 — Present",
     role: "Senior Full Stack Developer",
     summary:
       "A Cloud Fortified Atlassian Marketplace app for Jira. I own the feature from the React screen to the Node API, redesign the flows people use, and fix what paying customers report.",
     stack: ["React", "Node.js", "TypeScript", "Forge", "Atlaskit", "Zustand", "Jest"],
-    href: "https://marketplace.atlassian.com/apps/1220662/epic-issue-templates-recurring-tasks-for-jira",
-    hrefLabel: "Marketplace",
+    href: "/work/jira-templates",
+    hrefLabel: "Read the case study",
   },
   {
-    index: "02",
+    index: "A-102",
     title: "5D Agency",
     meta: "Fifth Dimensions · Cairo · Dec 2023 — Apr 2024",
     role: "Frontend Developer",
@@ -184,7 +184,7 @@ export const work = [
     hrefLabel: "5d-agency.com",
   },
   {
-    index: "03",
+    index: "A-103",
     title: "IVAS",
     meta: "Cairo · Apr 2023 — Dec 2023",
     role: "Frontend Developer",
@@ -193,17 +193,6 @@ export const work = [
     stack: ["React", "Next.js", "Angular", "Tailwind"],
     href: "https://ivas.com.eg",
     hrefLabel: "ivas.com.eg",
-  },
-  {
-    index: "04",
-    title: "Skydive Pharaohs",
-    meta: "Proposal · initial website",
-    role: "Frontend Developer",
-    summary:
-      "A proposal and initial website for a Cairo skydiving company. It introduces skydiving, paramotors, paragliding, and microlight, plus events, a gallery, and a booking contact.",
-    stack: ["Angular", "Tailwind"],
-    href: "https://skydivepharaohs2.vercel.app/",
-    hrefLabel: "View proposal",
   },
 ] as const;
 
@@ -239,3 +228,38 @@ export const specs = [
   { label: "Quality", value: "Jest, unit testing, SonarQube" },
   { label: "Also shipped", value: "Angular, Bootstrap, Material UI, Umbraco, Figma" },
 ] as const;
+
+export const marketplaceUrl =
+  "https://marketplace.atlassian.com/apps/1220662/epic-issue-templates-recurring-tasks-for-jira";
+
+export const caseStudy = {
+  title: "Epic & Issue Templates, Recurring Tasks for Jira",
+  company: "AppsDelivered",
+  dates: "Apr 2024 — Present",
+  role: "Senior Full Stack Developer, remote for a US team",
+  numbers: [
+    { value: "4.9/5", label: "Marketplace rating", note: "from 56 reviewers" },
+    { value: "20+", label: "Full stack features shipped", note: "React screen to Node API" },
+    { value: "100%", label: "Unit test coverage", note: "on every feature I ship" },
+    { value: "+40%", label: "SonarQube maintainability", note: "after refactoring legacy code" },
+  ],
+  sections: [
+    {
+      heading: "The product",
+      body: "A Forge-based Atlassian Marketplace app that lets Jira teams create epics and issues from templates and schedule recurring tasks. It holds Cloud Fortified status, Atlassian's highest bar for security and reliability, and it has paying customers.",
+    },
+    {
+      heading: "What I own",
+      body: "Features end to end: the React and Atlaskit screens, the state in Zustand, and the Node.js resolvers on Atlassian Forge behind them. I also redesigned key screens so the app is easier to use.",
+    },
+    {
+      heading: "How it ships",
+      body: "Every feature leaves with full unit coverage in Jest. Refactoring the legacy codebase lifted SonarQube maintainability by 40%, so new work lands on a cleaner structure.",
+    },
+    {
+      heading: "After the release",
+      body: "I work with support on customer-reported bugs, from diagnosis to fix, which keeps the app stable for the teams who pay for it.",
+    },
+  ],
+  stack: ["React", "Node.js", "TypeScript", "Atlassian Forge", "Atlaskit", "Zustand", "Jest", "SonarQube"],
+} as const;

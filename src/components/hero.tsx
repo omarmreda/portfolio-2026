@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { mailto, proofs } from "@/content/profile";
+import Link from "next/link";
+import { profile, proofs } from "@/content/profile";
+import { SheetLabel } from "@/components/sheet";
 
 function Line({
   n,
@@ -66,7 +68,7 @@ function Sketch() {
 }
 
 const display =
-  "max-w-full font-mark text-[clamp(1.2rem,6.1vw,1.75rem)] leading-none font-extrabold tracking-[-0.045em] whitespace-nowrap md:text-[clamp(1.85rem,3.3vw,3rem)]";
+  "max-w-full font-mark text-[clamp(1.2rem,6.1vw,1.75rem)] leading-none font-extrabold tracking-[-0.045em] text-balance md:text-[clamp(1.85rem,3.3vw,3rem)]";
 
 export function Hero() {
   return (
@@ -77,18 +79,21 @@ export function Hero() {
         <span aria-hidden className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b border-l border-ink" />
         <span aria-hidden className="pointer-events-none absolute right-3 bottom-3 h-4 w-4 border-r border-b border-ink" />
 
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-          React · Node.js · TypeScript
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <SheetLabel number="A-001" title="Front elevation" />
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+            React · Node.js · TypeScript
+          </p>
+        </div>
 
         <div className="relative z-20 mx-auto mt-6 flex w-full max-w-5xl flex-col items-center gap-1 text-center md:grid md:grid-cols-[minmax(0,1fr)_minmax(6.5rem,14rem)_minmax(0,1fr)] md:items-end md:gap-x-3 md:text-left">
           <h1 id="hero-title" className={`${display} md:justify-self-end md:text-right`}>
-            Full-Stack Thinking,
-            <span className="sr-only"> Pixel Perfect</span>
+            I used to build buildings.
+            <span className="sr-only"> Now I build software.</span>
           </h1>
           <div className="hidden md:block" />
           <p aria-hidden className={`${display} text-clay md:justify-self-start`}>
-            Pixel Perfect
+            Now I build software.
           </p>
         </div>
 
@@ -117,20 +122,22 @@ export function Hero() {
                 Shipped. Tested. Owned.
               </p>
               <p className="mt-3 max-w-lg text-pretty text-sm leading-relaxed text-ink/80 sm:text-[15px]">
-                I&apos;m Omar Reda, a senior full stack developer in Cairo. I own the interface and
-                the API on a live, Cloud Fortified Atlassian Marketplace app, and I&apos;ve shipped
-                product sites across the US and the Middle East. The work leaves with full unit
-                coverage and clean architecture, and I stay for the bug a customer writes in
-                about.
+                I&apos;m Omar Reda, a senior full stack developer in Cairo. I spent three years as
+                an architectural site engineer before I moved into software. Now I own the
+                interface and the API on a live, Cloud Fortified Atlassian Marketplace app, with
+                full unit coverage and clean architecture.
+              </p>
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-clay">
+                {profile.relocation}
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
-              <a
-                href={mailto}
+              <Link
+                href="/cv"
                 className="inline-flex h-11 items-center bg-ink px-5 text-sm whitespace-nowrap text-sheet transition-colors hover:bg-clay"
               >
-                Start a project
-              </a>
+                Download CV
+              </Link>
               <a
                 href="#work"
                 className="inline-flex h-11 items-center border border-ink bg-sheet px-5 text-sm whitespace-nowrap transition-colors hover:bg-ink hover:text-sheet"

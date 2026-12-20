@@ -1,11 +1,13 @@
 import { roles, specs } from "@/content/profile";
+import { SheetLabel } from "@/components/sheet";
 
 export function About() {
   return (
     <section id="about" className="scroll-mt-24 border-t border-ink/15">
       <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20">
         <div className="order-2 lg:order-1">
-          <h2 className="font-display text-4xl tracking-tight sm:text-5xl">About</h2>
+          <SheetLabel number="A-300" title="Details" />
+          <h2 className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">About</h2>
           <div className="mt-6 max-w-xl space-y-4 text-pretty leading-relaxed text-ink/80">
             <p>
               I trained as an architectural engineer at the British University in Egypt,

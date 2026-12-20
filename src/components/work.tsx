@@ -1,10 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { work } from "@/content/profile";
+import { SheetLabel } from "@/components/sheet";
 
 export function Work() {
   return (
     <section id="work" className="scroll-mt-24 mx-auto w-full max-w-[1440px] px-4 pt-16 md:px-6 md:pt-24">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/15 pb-4">
+      <SheetLabel number="A-100" title="Plans" />
+      <div className="mt-3 flex flex-wrap items-end justify-between gap-4 border-b border-ink/15 pb-4">
         <h2 className="font-display text-4xl tracking-tight sm:text-5xl">Selected work</h2>
         <p className="max-w-sm text-sm leading-relaxed text-muted">
           A marketplace product with paying customers, then the client sites that came before it.
@@ -15,8 +17,9 @@ export function Work() {
           <a
             key={item.index}
             href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(item.href.startsWith("/")
+              ? {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
             className="group block py-8 transition-colors sm:py-10 focus-visible:outline-offset-4"
           >
             <div className="flex items-start justify-between gap-4">
