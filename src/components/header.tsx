@@ -1,13 +1,15 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { mailto, nav, profile } from "@/content/profile";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [time, setTime] = useState<string | null>(null);
+  const openButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const format = () =>
@@ -32,9 +34,12 @@ export function Header() {
     window.addEventListener("keydown", onKey);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeButton.current?.focus();
+    const trigger = openButton.current;
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previous;
+      trigger?.focus();
     };
   }, [open]);
 
@@ -79,6 +84,7 @@ export function Header() {
             Download CV
           </Link>
           <button
+            ref={openButton}
             type="button"
             className="grid h-10 w-10 place-items-center border border-ink/20 md:hidden"
             aria-expanded={open}
@@ -106,6 +112,7 @@ export function Header() {
           <div className="flex items-center justify-between">
             <span className="font-display text-2xl tracking-tight">{profile.name}</span>
             <button
+              ref={closeButton}
               type="button"
               className="grid h-10 w-10 place-items-center border border-ink/20"
               onClick={() => setOpen(false)}
