@@ -1,9 +1,11 @@
 import { practice } from "@/content/profile";
+import { SheetLabel } from "@/components/sheet";
 
 export function Practice() {
   return (
     <section id="practice" className="scroll-mt-24 mx-auto w-full max-w-[1440px] px-4 py-16 md:px-6 md:py-24">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <SheetLabel number="A-200" title="Sections" />
+      <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <h2 className="font-display text-4xl tracking-tight sm:text-5xl">Practice</h2>
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
           How a feature actually leaves

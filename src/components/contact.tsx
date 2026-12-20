@@ -1,10 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { mailto, profile } from "@/content/profile";
+import { TitleBlock } from "@/components/sheet";
 
 const links = [
   { href: profile.linkedin, label: "LinkedIn", external: true },
   { href: profile.github, label: "GitHub", external: true },
-  { href: `tel:${profile.phone}`, label: profile.phoneLabel, external: false },
+  { href: "/cv", label: "CV", external: false },
 ] as const;
 
 export function Contact() {
@@ -12,7 +13,7 @@ export function Contact() {
     <section id="contact" className="scroll-mt-24 bg-ink text-sheet">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-4 py-16 md:px-6 md:py-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">
-          Cairo · remote with US and Middle East teams
+          Cairo · {profile.relocation}
         </p>
         <div>
           <h2 className="max-w-3xl font-display text-[clamp(2.6rem,6vw,5.2rem)] leading-[0.9] tracking-tight">
@@ -41,8 +42,9 @@ export function Contact() {
             </li>
           ))}
         </ul>
+        <TitleBlock tone="dark" />
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
-          © 2026 {profile.name}
+          © 2026 {profile.name} · {profile.siteLabel}
         </p>
       </div>
     </section>

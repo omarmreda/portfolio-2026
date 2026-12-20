@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Bricolage_Grotesque, Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -10,12 +10,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const bebas = Bebas_Neue({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-bebas",
 });
 
 const bricolage = Bricolage_Grotesque({
@@ -32,18 +26,35 @@ const fraunces = Fraunces({
   axes: ["opsz", "SOFT"],
 });
 
+const description =
+  "Omar Reda is a senior full stack developer in Cairo, open to relocating to Germany, the Netherlands or Portugal. React, Node.js, and TypeScript on a Cloud Fortified Atlassian Marketplace app.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://omarreda.dev"),
   title: "Omar Reda — Senior Full Stack Developer",
-  description:
-    "Omar Reda is a senior full stack developer in Cairo. React, Node.js, and TypeScript on a Cloud Fortified Atlassian Marketplace app, plus product sites across the US and the Middle East.",
-  authors: [{ name: "Omar Reda", url: "https://www.linkedin.com/in/omarmreda" }],
+  description,
+  alternates: { canonical: "/" },
+  authors: [{ name: "Omar Reda", url: "https://omarreda.dev" }],
+  openGraph: {
+    type: "website",
+    url: "https://omarreda.dev",
+    siteName: "Omar Reda",
+    title: "Omar Reda — I used to build buildings. Now I build software.",
+    description,
+    locale: "en",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Omar Reda — Senior Full Stack Developer",
+    description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${bebas.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${bricolage.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full bg-desk font-sans text-ink" suppressHydrationWarning>

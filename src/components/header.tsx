@@ -2,6 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { mailto, nav, profile } from "@/content/profile";
 
 export function Header() {
@@ -40,7 +41,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink/15 bg-desk/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-6">
-        <a href="#top" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center bg-ink font-display text-lg text-lime">
             OR
           </span>
@@ -52,17 +53,17 @@ export function Header() {
               Full stack · Cairo
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-sm tracking-tight text-ink/80 transition-colors hover:text-ink"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -70,12 +71,12 @@ export function Header() {
           <p className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-muted lg:block">
             Cairo{time ? ` ${time}` : ""}
           </p>
-          <a
-            href={mailto}
+          <Link
+            href="/cv"
             className="hidden h-10 items-center bg-ink px-4 text-sm text-sheet transition-colors hover:bg-clay sm:inline-flex"
           >
-            Write me
-          </a>
+            Download CV
+          </Link>
           <button
             type="button"
             className="grid h-10 w-10 place-items-center border border-ink/20 md:hidden"
@@ -110,14 +111,14 @@ export function Header() {
           </div>
           <nav className="mt-12 flex flex-col gap-5" aria-label="Mobile">
             {nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="font-display text-5xl tracking-tight"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="mt-auto flex flex-col gap-3 border-t border-ink/15 pt-6 font-mono text-xs uppercase tracking-[0.16em]">
