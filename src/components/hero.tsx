@@ -105,8 +105,8 @@ export function Hero() {
               alt="Portrait of Omar Reda"
               fill
               priority
-              quality={95}
-              sizes="(min-width: 768px) 480px, 84vw"
+              quality={85}
+              sizes="(min-width: 768px) 400px, 74vw"
               className="portrait-photo object-contain object-bottom"
             />
           </div>

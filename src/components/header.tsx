@@ -1,13 +1,15 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { mailto, nav, profile } from "@/content/profile";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [time, setTime] = useState<string | null>(null);
+  const openButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const format = () =>
@@ -32,13 +34,17 @@ export function Header() {
     window.addEventListener("keydown", onKey);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeButton.current?.focus();
+    const trigger = openButton.current;
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previous;
+      trigger?.focus();
     };
   }, [open]);
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-ink/15 bg-desk/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-6">
         <Link href="/" className="flex items-center gap-3">
@@ -78,6 +84,7 @@ export function Header() {
             Download CV
           </Link>
           <button
+            ref={openButton}
             type="button"
             className="grid h-10 w-10 place-items-center border border-ink/20 md:hidden"
             aria-expanded={open}
@@ -90,17 +97,22 @@ export function Header() {
         </div>
       </div>
 
+    </header>
+
+      {/* Rendered outside <header>: its backdrop-blur makes it the containing block
+          for fixed children, which squeezed this full-screen menu into the 64px bar. */}
       {open ? (
         <div
           id="mobile-nav"
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-50 flex flex-col bg-sheet px-5 py-5"
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-sheet px-5 py-5"
         >
           <div className="flex items-center justify-between">
             <span className="font-display text-2xl tracking-tight">{profile.name}</span>
             <button
+              ref={closeButton}
               type="button"
               className="grid h-10 w-10 place-items-center border border-ink/20"
               onClick={() => setOpen(false)}
@@ -135,6 +147,6 @@ export function Header() {
           </div>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }

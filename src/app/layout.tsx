@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -23,21 +23,21 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   display: "swap",
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
+  axes: ["opsz"],
 });
 
 const description =
   "Omar Reda is a senior full stack developer in Cairo, open to relocating to Germany, the Netherlands or Portugal. React, Node.js, and TypeScript on a Cloud Fortified Atlassian Marketplace app.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://omarreda.dev"),
+  metadataBase: new URL("https://www.omarreda.dev"),
   title: "Omar Reda — Senior Full Stack Developer",
   description,
   alternates: { canonical: "/" },
-  authors: [{ name: "Omar Reda", url: "https://omarreda.dev" }],
+  authors: [{ name: "Omar Reda", url: "https://www.omarreda.dev" }],
   openGraph: {
     type: "website",
-    url: "https://omarreda.dev",
+    url: "https://www.omarreda.dev",
     siteName: "Omar Reda",
     title: "Omar Reda — I used to build buildings. Now I build software.",
     description,
@@ -48,6 +48,10 @@ export const metadata: Metadata = {
     title: "Omar Reda — Senior Full Stack Developer",
     description,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#e3dcd0",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

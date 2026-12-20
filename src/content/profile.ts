@@ -6,7 +6,7 @@ export const profile = {
   location: "Cairo, Egypt",
   email: "omarmreda95@gmail.com",
   timezone: "Africa/Cairo",
-  site: "https://omarreda.dev",
+  site: "https://www.omarreda.dev",
   siteLabel: "omarreda.dev",
   relocation: "Open to relocating to Germany, the Netherlands or Portugal",
   linkedin: "https://www.linkedin.com/in/omarmreda",
