@@ -39,6 +39,7 @@ export function Header() {
   }, [open]);
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-ink/15 bg-desk/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-6">
         <Link href="/" className="flex items-center gap-3">
@@ -90,13 +91,17 @@ export function Header() {
         </div>
       </div>
 
+    </header>
+
+      {/* Rendered outside <header>: its backdrop-blur makes it the containing block
+          for fixed children, which squeezed this full-screen menu into the 64px bar. */}
       {open ? (
         <div
           id="mobile-nav"
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-50 flex flex-col bg-sheet px-5 py-5"
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-sheet px-5 py-5"
         >
           <div className="flex items-center justify-between">
             <span className="font-display text-2xl tracking-tight">{profile.name}</span>
@@ -135,6 +140,6 @@ export function Header() {
           </div>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }
